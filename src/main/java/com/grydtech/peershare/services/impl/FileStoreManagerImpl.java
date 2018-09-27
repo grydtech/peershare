@@ -18,13 +18,13 @@ public class FileStoreManagerImpl implements FileStoreManager {
     @Override
     public void index(String basePath) {
         LOGGER.info("=================================================================");
-        LOGGER.info("indexing started in \"{}\"", basePath);
 
         List<File> directories = new ArrayList<>();
         directories.add(new File(basePath));
 
         while (!directories.isEmpty()) {
             File directory = directories.get(0);
+            LOGGER.info("indexing started in \"{}\"", directory.getPath());
             for (final File entry : Objects.requireNonNull(directory.listFiles())) {
                 if (entry.isDirectory()) {
                     directories.add(entry);
