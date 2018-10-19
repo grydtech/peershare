@@ -1,7 +1,5 @@
 package com.grydtech.peershare.services;
 
-import org.springframework.stereotype.Service;
-
 public interface FileStoreManager {
     void index(String basePath);
     void add(String fileName, String filePath);
