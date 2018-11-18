@@ -2,31 +2,31 @@ package com.grydtech.peershare.filemanagement.models;
 
 public class FileInfo {
 
-    private Integer fileId;
-    private String fileName;
-    private String hashCode;
-    private String fileUrl;
+    private Integer id;
+    private String name;
+    private String hash;
+    private String path;
 
-    public FileInfo(Integer fileId, String fileName, String hashCode, String fileUrl) {
-        this.fileId = fileId;
-        this.fileName = fileName;
-        this.hashCode = hashCode;
-        this.fileUrl = fileUrl;
+    public FileInfo(Integer id, String name, String hash, String path) {
+        this.id = id;
+        this.name = name;
+        this.hash = hash;
+        this.path = path;
     }
 
-    public Integer getFileId() {
-        return fileId;
+    public Integer getId() {
+        return id;
     }
 
-    public String getFileName() {
-        return fileName;
+    public String getName() {
+        return name;
     }
 
-    public String getHashCode() {
-        return hashCode;
+    public String getHash() {
+        return hash;
     }
 
-    public String getFileUrl() {
-        return fileUrl;
+    public String getPath() {
+        return path;
     }
 }

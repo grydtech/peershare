@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" xmlns:v-on="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns:v-on="http://www.w3.org/1999/xhtml" xmlns:v-bind="http://www.w3.org/1999/xhtml">
 
 <head>
     <!-- Required meta tags -->
@@ -36,11 +36,11 @@
     <div class="container mt-5">
         <div class="row">
             <div class="col">
-                <div v-for="result in results" class="card" style="width: 100%;">
+                <div v-for="searchResult in searchResults" class="card" style="width: 100%;">
                     <div class="card-body">
-                        <h5 class="card-title">{{result.fileName}}</h5>
-                        <p class="card-text">{{result.fileHash}}</p>
-                        <a href="/download" class="card-link">{{result.fileUrl}}</a>
+                        <h5 class="card-title">{{searchResult.name}}</h5>
+                        <p class="card-text">{{searchResult.fileHash}}</p>
+                        <a v-bind:href="searchResult.path" class="card-link">Download</a>
                     </div>
                 </div>
             </div>
@@ -69,6 +69,7 @@
 
 <!-- Custom Javascript -->
 <script src="js/main.js"></script>
+
 </body>
 
 </html>

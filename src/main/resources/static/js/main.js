@@ -30,14 +30,14 @@ function uuid() {
 
 function sendSearch(searchText) {
     const searchId = uuid();
-    results.splice(0, results.length);
+    searchResults.splice(0, searchResults.length);
     stompClient.send("/app/search", {}, JSON.stringify({searchId: searchId, searchText: searchText}));
 }
 
 const app = new Vue({
     el: '#app',
     data: {
-        results: results,
+        searchResults: searchResults,
         searchText: ''
     },
     methods: {

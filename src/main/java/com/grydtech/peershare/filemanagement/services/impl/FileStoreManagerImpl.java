@@ -2,11 +2,12 @@ package com.grydtech.peershare.filemanagement.services.impl;
 
 import com.grydtech.peershare.filemanagement.models.FileInfo;
 import com.grydtech.peershare.filemanagement.services.FileStoreManager;
+import org.apache.commons.codec.digest.DigestUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import java.io.File;
+import java.io.*;
 import java.util.*;
 
 @Service
@@ -33,7 +34,15 @@ public class FileStoreManagerImpl implements FileStoreManager {
                 if (entry.isDirectory()) {
                     directories.add(entry);
                 } else {
-                    add(tempId, new FileInfo(tempId, entry.getName(), "e0d123e5f316bef78bfdf5a008837577", entry.getAbsolutePath()));
+                    String md5Hash = null;
+
+                    try (InputStream is = new FileInputStream(entry)) {
+                        md5Hash = DigestUtils.md5Hex(is);
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+
+                    add(tempId, new FileInfo(tempId, entry.getName(), md5Hash, entry.getAbsolutePath()));
                     tempId++;
                 }
             }
@@ -47,7 +56,7 @@ public class FileStoreManagerImpl implements FileStoreManager {
     @Override
     public void add(Integer id, FileInfo fileInfo) {
         fileIndex.put(id, fileInfo);
-        LOGGER.info("file: \"{}\" added to the index with fileId: \"{}\"", fileInfo.getFileName(), id);
+        LOGGER.info("file: \"{}\" added to the index with fileId: \"{}\"", fileInfo.getName(), id);
     }
 
     @Override
@@ -60,7 +69,7 @@ public class FileStoreManagerImpl implements FileStoreManager {
     public List<FileInfo> search(String keyword) {
         List<FileInfo> files = new ArrayList<>();
         fileIndex.values().stream()
-                .filter(f -> f.getFileName().toLowerCase().contains(keyword.toLowerCase()))
+                .filter(f -> f.getName().toLowerCase().contains(keyword.toLowerCase()))
                 .forEach(files::add);
 
         return files;

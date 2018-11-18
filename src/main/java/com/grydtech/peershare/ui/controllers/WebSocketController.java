@@ -31,7 +31,7 @@ public class WebSocketController {
 
         fileStoreManager.search(searchRequest.getSearchText()).forEach(f -> {
             SearchResponse searchResponse = new SearchResponse(searchRequest.getSearchId(),
-                    new SearchResult(f.getFileName(), f.getHashCode(), "http://localhost:8080/files/" + f.getFileId()));
+                    new SearchResult(f.getName(), f.getHash(), "http://localhost:8080/files/" + f.getId()));
             this.template.convertAndSend("/topic/results", searchResponse);
         });
     }

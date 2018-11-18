@@ -3,12 +3,12 @@ package com.grydtech.peershare.ui.models;
 public class SearchResult {
 
     private String fileName;
-    private String hashCode;
+    private String fileHash;
     private String fileUrl;
 
-    public SearchResult(String fileName, String hashCode, String fileUrl) {
+    public SearchResult(String fileName, String fileHash, String fileUrl) {
         this.fileName = fileName;
-        this.hashCode = hashCode;
+        this.fileHash = fileHash;
         this.fileUrl = fileUrl;
     }
 
@@ -16,8 +16,8 @@ public class SearchResult {
         return fileName;
     }
 
-    public String getHashCode() {
-        return hashCode;
+    public String getFileHash() {
+        return fileHash;
     }
 
     public String getFileUrl() {

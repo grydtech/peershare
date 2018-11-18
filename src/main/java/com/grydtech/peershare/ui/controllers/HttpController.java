@@ -34,7 +34,7 @@ public class HttpController {
         LOGGER.info("file download request received for fileId: \"{}\"", id);
 
         FileInfo fileInfo = fileStoreManager.get(id);
-        File file = new File(fileInfo.getFileUrl());
+        File file = new File(fileInfo.getPath());
         InputStreamResource inputStreamResource = new InputStreamResource(new FileInputStream(file));
 
         return ResponseEntity.ok()
