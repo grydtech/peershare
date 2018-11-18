@@ -18,6 +18,7 @@ public class FileStoreManagerImpl implements FileStoreManager {
 
     @Override
     public void index(String basePath) {
+        LOGGER.info("indexing started");
         LOGGER.info("=================================================================");
 
         List<File> directories = new ArrayList<>();
@@ -27,7 +28,7 @@ public class FileStoreManagerImpl implements FileStoreManager {
 
         while (!directories.isEmpty()) {
             File directory = directories.get(0);
-            LOGGER.info("indexing started in \"{}\"", directory.getPath());
+            LOGGER.info("scanning \"{}\"", directory.getPath());
             for (final File entry : Objects.requireNonNull(directory.listFiles())) {
                 if (entry.isDirectory()) {
                     directories.add(entry);
@@ -46,13 +47,13 @@ public class FileStoreManagerImpl implements FileStoreManager {
     @Override
     public void add(Integer id, FileInfo fileInfo) {
         fileIndex.put(id, fileInfo);
-        LOGGER.info("fileId: \"{}\" added to index", id);
+        LOGGER.info("file: \"{}\" added to the index with fileId: \"{}\"", fileInfo.getFileName(), id);
     }
 
     @Override
     public void remove(Integer id) {
         fileIndex.remove(id);
-        LOGGER.info("fileId: \"{}\" removed from index", id);
+        LOGGER.info("fileId: \"{}\" removed from the index", id);
     }
 
     @Override
