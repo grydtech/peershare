@@ -11,3 +11,16 @@
 .logo-text-small {
     font-size: 15px;
 }
+
+.no-results-area {
+    width: 100%;
+}
+
+.no-results-image {
+    width: 100%;
+    height: auto;
+}
+
+.results-area {
+    margin-top: 120px;
+}

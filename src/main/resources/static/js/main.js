@@ -29,7 +29,7 @@ function uuid() {
 }
 
 function sendSearch(searchText) {
-    const searchId = uuid();
+    searchId = uuid();
     searchResults.splice(0, searchResults.length);
     stompClient.send("/app/search", {}, JSON.stringify({searchId: searchId, searchText: searchText}));
 }
